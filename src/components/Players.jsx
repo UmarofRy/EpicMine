@@ -70,90 +70,90 @@ const Players = () => {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-epic-dark flex items-center justify-center">
+      <div className="min-h-screen bg-gray-900 dark:bg-gray-950 flex items-center justify-center">
         <div className="text-center">
-          <div className="loading-spinner mx-auto mb-4"></div>
-          <p className="text-gray-400">Ma'lumotlar yuklanmoqda...</p>
+          <div className="w-12 h-12 border-4 border-gray-600 border-t-yellow-500 rounded-full animate-spin mx-auto mb-4"></div>
+          <p className="text-gray-400 dark:text-gray-500">Ma'lumotlar yuklanmoqda...</p>
         </div>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-epic-dark py-12">
+    <div className="min-h-screen bg-gray-900 dark:bg-gray-950 py-12">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="text-center mb-12">
-          <h1 className="text-4xl md:text-5xl font-bold text-white mb-4 minecraft-text">
+          <h1 className="text-4xl md:text-5xl font-bold text-white mb-6 text-shadow-minecraft font-orbitron">
             Onlayn O'yinchilar
           </h1>
-          <p className="text-xl text-gray-400 mb-8">
+          <p className="text-xl text-gray-400 dark:text-gray-500 mb-8">
             Hozirda serverda o'ynayotgan o'yinchilar ro'yxati
           </p>
 
           {/* Server Status Card */}
-          <div className="bg-epic-gray rounded-2xl p-6 mb-8 border border-epic-gray-light inline-block">
-            <div className="flex items-center space-x-6">
+          <div className="bg-gray-800 dark:bg-gray-900 rounded-3xl p-8 mb-12 border border-gray-700 dark:border-gray-600 inline-block shadow-2xl backdrop-blur-sm">
+            <div className="flex items-center space-x-8">
               <div className="text-center">
-                <div className="flex items-center justify-center mb-2">
-                  <div className={`w-4 h-4 rounded-full mr-2 ${
-                    serverStatus?.online ? 'bg-green-500 animate-pulse' : 'bg-red-500'
+                <div className="flex items-center justify-center mb-3">
+                  <div className={`w-4 h-4 rounded-full mr-3 shadow-lg ${
+                    serverStatus?.online ? 'bg-green-500 animate-pulse shadow-green-500/50' : 'bg-red-500 shadow-red-500/50'
                   }`}></div>
-                  <span className={`font-semibold ${
-                    serverStatus?.online ? 'text-green-500' : 'text-red-500'
+                  <span className={`font-semibold text-lg ${
+                    serverStatus?.online ? 'text-green-400' : 'text-red-400'
                   }`}>
                     {serverStatus?.online ? 'ONLINE' : 'OFFLINE'}
                   </span>
                 </div>
-                <p className="text-sm text-gray-400">Server holati</p>
+                <p className="text-sm text-gray-400 dark:text-gray-500">Server holati</p>
               </div>
 
               <div className="text-center">
-                <div className="text-2xl font-bold text-epic-yellow mb-1">
+                <div className="text-3xl font-bold text-yellow-400 mb-2">
                   {serverStatus?.players?.online || 0}
                 </div>
-                <p className="text-sm text-gray-400">Onlayn o'yinchilar</p>
+                <p className="text-sm text-gray-400 dark:text-gray-500">Onlayn o'yinchilar</p>
               </div>
 
               <div className="text-center">
-                <div className="text-2xl font-bold text-white mb-1">
+                <div className="text-3xl font-bold text-white mb-2">
                   {serverStatus?.players?.max || 100}
                 </div>
-                <p className="text-sm text-gray-400">Maksimal</p>
+                <p className="text-sm text-gray-400 dark:text-gray-500">Maksimal</p>
               </div>
             </div>
           </div>
         </div>
 
         {error && (
-          <div className="bg-red-500/10 border border-red-500 rounded-lg p-4 text-red-400 text-center mb-8">
+          <div className="bg-red-500/10 border border-red-500 rounded-2xl p-4 text-red-400 text-center mb-8 animate-fadeIn">
             {error}
           </div>
         )}
 
         {!serverStatus?.online ? (
-          <div className="text-center py-20">
-            <div className="text-6xl mb-6">😴</div>
-            <h2 className="text-2xl font-bold text-white mb-4">Server offline</h2>
-            <p className="text-gray-400 mb-8">
+          <div className="text-center py-24">
+            <div className="text-8xl mb-8">😴</div>
+            <h2 className="text-3xl font-bold text-white mb-6 font-orbitron">Server offline</h2>
+            <p className="text-gray-400 dark:text-gray-500 mb-12 text-lg">
               Server hozirda to'xtatilgan. Keyinroq qayta urinib ko'ring.
             </p>
             <button 
               onClick={fetchServerData}
-              className="px-6 py-3 bg-epic-yellow text-epic-darker rounded-lg font-semibold hover:bg-epic-yellow-light transition-all duration-200"
+              className="px-8 py-3 bg-gradient-to-r from-yellow-500 to-yellow-600 text-gray-900 rounded-2xl font-semibold hover:from-yellow-400 hover:to-yellow-500 transition-all duration-300 btn-glow shadow-xl shadow-yellow-500/25"
             >
               Qayta tekshirish
             </button>
           </div>
         ) : players.length === 0 ? (
-          <div className="text-center py-20">
-            <div className="text-6xl mb-6">🎮</div>
-            <h2 className="text-2xl font-bold text-white mb-4">Hech kim yo'q</h2>
-            <p className="text-gray-400 mb-8">
+          <div className="text-center py-24">
+            <div className="text-8xl mb-8">🎮</div>
+            <h2 className="text-3xl font-bold text-white mb-6 font-orbitron">Hech kim yo'q</h2>
+            <p className="text-gray-400 dark:text-gray-500 mb-12 text-lg">
               Hozirda serverda hech kim o'ynamayapti. Birinchi bo'lib qo'shiling!
             </p>
-            <div className="bg-epic-gray/50 rounded-lg p-4 inline-block">
-              <p className="text-epic-yellow font-mono">epicmine.fun:2223</p>
+            <div className="bg-gray-800 dark:bg-gray-900 rounded-2xl p-6 inline-block border border-gray-700 dark:border-gray-600">
+              <p className="text-yellow-400 font-mono text-xl font-bold">epicmine.fun:2223</p>
             </div>
           </div>
         ) : (
@@ -163,27 +163,27 @@ const Players = () => {
               {players.map((player, index) => (
                 <div 
                   key={player.name}
-                  className="bg-epic-gray rounded-xl p-6 border border-epic-gray-light hover:border-epic-yellow/50 transition-all duration-300 card-hover"
+                  className="bg-gray-800 dark:bg-gray-900 rounded-2xl p-6 border border-gray-700 dark:border-gray-600 hover:border-yellow-500/50 transition-all duration-300 card-hover shadow-xl group"
                 >
                   <div className="text-center">
                     {/* Player Avatar */}
-                    <div className="relative mb-4">
+                    <div className="relative mb-6">
                       <img
                         src={player.avatar}
                         alt={player.name}
-                        className="w-16 h-16 mx-auto rounded-lg border-2 border-epic-yellow/50"
+                        className="w-16 h-16 mx-auto rounded-2xl border-2 border-yellow-500/50 group-hover:border-yellow-400 transition-colors duration-300 shadow-lg"
                         onError={(e) => {
-                          e.target.src = `https://ui-avatars.com/api/?name=${player.name}&background=FFD700&color=0D1117&size=64`;
+                          e.target.src = `https://ui-avatars.com/api/?name=${player.name}&background=FCD34D&color=1F2937&size=64`;
                         }}
                       />
-                      <div className="absolute -bottom-1 -right-1 w-6 h-6 bg-green-500 rounded-full border-2 border-epic-gray flex items-center justify-center">
+                      <div className="absolute -bottom-1 -right-1 w-6 h-6 bg-green-500 rounded-full border-2 border-gray-800 dark:border-gray-900 flex items-center justify-center shadow-lg shadow-green-500/50">
                         <div className="w-2 h-2 bg-white rounded-full animate-pulse"></div>
                       </div>
                     </div>
 
                     {/* Player Name */}
-                    <h3 className="text-lg font-semibold text-white mb-1">{player.name}</h3>
-                    <p className="text-sm text-gray-400 mb-3">
+                    <h3 className="text-lg font-semibold text-white mb-2 group-hover:text-yellow-400 transition-colors duration-300">{player.name}</h3>
+                    <p className="text-sm text-gray-400 dark:text-gray-500 mb-4">
                       {formatJoinTime(player.joinTime)}
                     </p>
 
@@ -191,13 +191,13 @@ const Players = () => {
                     <div className="flex space-x-2">
                       <button 
                         onClick={() => window.open(`https://namemc.com/profile/${player.name}`, '_blank')}
-                        className="flex-1 px-3 py-2 bg-epic-yellow/10 text-epic-yellow rounded-lg text-sm font-medium hover:bg-epic-yellow/20 transition-all duration-200"
+                        className="flex-1 px-3 py-2 bg-yellow-500/10 text-yellow-400 rounded-xl text-sm font-medium hover:bg-yellow-500/20 transition-all duration-300 border border-yellow-500/20 hover:border-yellow-500/40"
                       >
                         Profil
                       </button>
                       <button 
                         onClick={() => window.open(`https://crafatar.com/renders/body/${player.name}?size=512&overlay`, '_blank')}
-                        className="flex-1 px-3 py-2 bg-blue-500/10 text-blue-400 rounded-lg text-sm font-medium hover:bg-blue-500/20 transition-all duration-200"
+                        className="flex-1 px-3 py-2 bg-blue-500/10 text-blue-400 rounded-xl text-sm font-medium hover:bg-blue-500/20 transition-all duration-300 border border-blue-500/20 hover:border-blue-500/40"
                       >
                         Skin
                       </button>
@@ -208,14 +208,14 @@ const Players = () => {
             </div>
 
             {/* Refresh Button */}
-            <div className="text-center mt-12">
+            <div className="text-center mt-16">
               <button 
                 onClick={fetchServerData}
-                className="px-6 py-3 bg-epic-gray border border-epic-gray-light text-white rounded-lg font-medium hover:bg-epic-gray-light transition-all duration-200"
+                className="px-8 py-3 bg-gray-800 dark:bg-gray-900 border border-gray-700 dark:border-gray-600 text-white rounded-2xl font-medium hover:bg-gray-700 dark:hover:bg-gray-800 transition-all duration-300 shadow-lg"
               >
                 🔄 Yangilash
               </button>
-              <p className="text-sm text-gray-400 mt-2">
+              <p className="text-sm text-gray-400 dark:text-gray-500 mt-3">
                 Ma'lumotlar har 30 soniyada avtomatik yangilanadi
               </p>
             </div>
@@ -223,46 +223,46 @@ const Players = () => {
         )}
 
         {/* Additional Info */}
-        <div className="mt-16 grid grid-cols-1 md:grid-cols-3 gap-8">
-          <div className="bg-epic-gray rounded-xl p-6 border border-epic-gray-light text-center">
-            <div className="text-3xl mb-3">🎯</div>
-            <h3 className="text-lg font-semibold text-white mb-2">Server qoidalari</h3>
-            <p className="text-gray-400 text-sm mb-4">
+        <div className="mt-20 grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div className="bg-gray-800 dark:bg-gray-900 rounded-2xl p-8 border border-gray-700 dark:border-gray-600 text-center card-hover shadow-xl">
+            <div className="text-4xl mb-4">🎯</div>
+            <h3 className="text-lg font-semibold text-white mb-3">Server qoidalari</h3>
+            <p className="text-gray-400 dark:text-gray-500 text-sm mb-6">
               Serverda o'ynash uchun qoidalarni o'qib chiqing
             </p>
             <a 
               href="/rules"
-              className="inline-block px-4 py-2 bg-epic-yellow text-epic-darker rounded-lg text-sm font-medium hover:bg-epic-yellow-light transition-all duration-200"
+              className="inline-block px-6 py-2 bg-gradient-to-r from-yellow-500 to-yellow-600 text-gray-900 rounded-xl text-sm font-medium hover:from-yellow-400 hover:to-yellow-500 transition-all duration-300 shadow-lg shadow-yellow-500/25"
             >
               Qoidalarni o'qish
             </a>
           </div>
 
-          <div className="bg-epic-gray rounded-xl p-6 border border-epic-gray-light text-center">
-            <div className="text-3xl mb-3">💬</div>
-            <h3 className="text-lg font-semibold text-white mb-2">Jamoaga qo'shilish</h3>
-            <p className="text-gray-400 text-sm mb-4">
+          <div className="bg-gray-800 dark:bg-gray-900 rounded-2xl p-8 border border-gray-700 dark:border-gray-600 text-center card-hover shadow-xl">
+            <div className="text-4xl mb-4">💬</div>
+            <h3 className="text-lg font-semibold text-white mb-3">Jamoaga qo'shilish</h3>
+            <p className="text-gray-400 dark:text-gray-500 text-sm mb-6">
               Telegram kanalimizga qo'shilib yangiliklardan xabardor bo'ling
             </p>
             <a 
               href="https://t.me/EpicMineChannel"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-block px-4 py-2 bg-blue-500 text-white rounded-lg text-sm font-medium hover:bg-blue-600 transition-all duration-200"
+              className="inline-block px-6 py-2 bg-blue-500 text-white rounded-xl text-sm font-medium hover:bg-blue-600 transition-all duration-300 shadow-lg shadow-blue-500/25"
             >
               Telegram kanal
             </a>
           </div>
 
-          <div className="bg-epic-gray rounded-xl p-6 border border-epic-gray-light text-center">
-            <div className="text-3xl mb-3">💎</div>
-            <h3 className="text-lg font-semibold text-white mb-2">Serverga yordam</h3>
-            <p className="text-gray-400 text-sm mb-4">
+          <div className="bg-gray-800 dark:bg-gray-900 rounded-2xl p-8 border border-gray-700 dark:border-gray-600 text-center card-hover shadow-xl">
+            <div className="text-4xl mb-4">💎</div>
+            <h3 className="text-lg font-semibold text-white mb-3">Serverga yordam</h3>
+            <p className="text-gray-400 dark:text-gray-500 text-sm mb-6">
               Donat qilib server rivojlanishiga hissa qo'shing
             </p>
             <a 
               href="/donate"
-              className="inline-block px-4 py-2 bg-epic-yellow text-epic-darker rounded-lg text-sm font-medium hover:bg-epic-yellow-light transition-all duration-200"
+              className="inline-block px-6 py-2 bg-gradient-to-r from-yellow-500 to-yellow-600 text-gray-900 rounded-xl text-sm font-medium hover:from-yellow-400 hover:to-yellow-500 transition-all duration-300 shadow-lg shadow-yellow-500/25"
             >
               Donat qilish
             </a>

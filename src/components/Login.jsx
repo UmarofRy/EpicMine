@@ -44,26 +44,26 @@ const Login = () => {
   };
 
   return (
-    <div className="min-h-screen bg-epic-dark flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-gray-900 dark:bg-gray-950 flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
       <div className="max-w-md w-full space-y-8">
         <div className="text-center">
-          <div className="mx-auto h-16 w-16 bg-epic-yellow rounded-xl flex items-center justify-center mb-6">
-            <span className="text-2xl font-bold text-epic-darker">E</span>
+          <div className="mx-auto h-16 w-16 bg-gradient-to-br from-yellow-400 to-yellow-600 rounded-2xl flex items-center justify-center mb-6 shadow-2xl shadow-yellow-500/25">
+            <span className="text-2xl font-bold text-gray-900">E</span>
           </div>
-          <h2 className="text-4xl font-bold text-white mb-2">Tizimga kirish</h2>
-          <p className="text-gray-400">EPICMINE.FUN hisobingizga kiring</p>
+          <h2 className="text-4xl font-bold text-white mb-4 font-orbitron">Tizimga kirish</h2>
+          <p className="text-gray-400 dark:text-gray-500">EPICMINE.FUN hisobingizga kiring</p>
         </div>
 
-        <div className="bg-epic-gray rounded-2xl p-8 border border-epic-gray-light">
+        <div className="bg-gray-800 dark:bg-gray-900 rounded-3xl p-8 border border-gray-700 dark:border-gray-600 shadow-2xl backdrop-blur-sm">
           <form className="space-y-6" onSubmit={handleSubmit}>
             {error && (
-              <div className="bg-red-500/10 border border-red-500 rounded-lg p-4 text-red-400 text-sm">
+              <div className="bg-red-500/10 border border-red-500 rounded-2xl p-4 text-red-400 text-sm animate-fadeIn">
                 {error}
               </div>
             )}
 
             <div>
-              <label htmlFor="email" className="block text-sm font-medium text-gray-300 mb-2">
+              <label htmlFor="email" className="block text-sm font-medium text-gray-300 dark:text-gray-400 mb-3">
                 Email yoki Nickname
               </label>
               <input
@@ -71,7 +71,7 @@ const Login = () => {
                 name="email"
                 type="text"
                 required
-                className="w-full px-4 py-3 bg-epic-darker border border-epic-gray-light rounded-lg text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-epic-yellow focus:border-transparent transition-all duration-200"
+                className="w-full px-4 py-3 bg-gray-700 dark:bg-gray-800 border border-gray-600 dark:border-gray-700 rounded-2xl text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-yellow-500 focus:border-transparent transition-all duration-300 hover:border-gray-500"
                 placeholder="example@gmail.com yoki nickname"
                 value={formData.email}
                 onChange={handleChange}
@@ -79,7 +79,7 @@ const Login = () => {
             </div>
 
             <div>
-              <label htmlFor="password" className="block text-sm font-medium text-gray-300 mb-2">
+              <label htmlFor="password" className="block text-sm font-medium text-gray-300 dark:text-gray-400 mb-3">
                 Parol
               </label>
               <input
@@ -87,7 +87,7 @@ const Login = () => {
                 name="password"
                 type="password"
                 required
-                className="w-full px-4 py-3 bg-epic-darker border border-epic-gray-light rounded-lg text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-epic-yellow focus:border-transparent transition-all duration-200"
+                className="w-full px-4 py-3 bg-gray-700 dark:bg-gray-800 border border-gray-600 dark:border-gray-700 rounded-2xl text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-yellow-500 focus:border-transparent transition-all duration-300 hover:border-gray-500"
                 placeholder="••••••••"
                 value={formData.password}
                 onChange={handleChange}
@@ -100,15 +100,15 @@ const Login = () => {
                   id="remember-me"
                   name="remember-me"
                   type="checkbox"
-                  className="h-4 w-4 text-epic-yellow focus:ring-epic-yellow border-epic-gray-light rounded bg-epic-darker"
+                  className="h-4 w-4 text-yellow-500 focus:ring-yellow-500 border-gray-600 dark:border-gray-700 rounded bg-gray-700 dark:bg-gray-800"
                 />
-                <label htmlFor="remember-me" className="ml-2 block text-sm text-gray-300">
+                <label htmlFor="remember-me" className="ml-2 block text-sm text-gray-300 dark:text-gray-400">
                   Meni eslab qol
                 </label>
               </div>
 
               <div className="text-sm">
-                <a href="#" className="text-epic-yellow hover:text-epic-yellow-light transition-colors duration-200">
+                <a href="#" className="text-yellow-400 hover:text-yellow-300 transition-colors duration-300 font-medium">
                   Parolni unutdingizmi?
                 </a>
               </div>
@@ -117,11 +117,11 @@ const Login = () => {
             <button
               type="submit"
               disabled={loading}
-              className="w-full bg-epic-yellow text-epic-darker py-3 px-4 rounded-lg font-semibold text-lg btn-glow hover:bg-epic-yellow-light disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-200"
+              className="w-full bg-gradient-to-r from-yellow-500 to-yellow-600 text-gray-900 py-3 px-4 rounded-2xl font-semibold text-lg btn-glow hover:from-yellow-400 hover:to-yellow-500 disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-300 shadow-xl shadow-yellow-500/25"
             >
               {loading ? (
                 <div className="flex items-center justify-center">
-                  <div className="loading-spinner mr-2"></div>
+                  <div className="w-5 h-5 border-2 border-gray-900 border-t-transparent rounded-full animate-spin mr-2"></div>
                   Kirilmoqda...
                 </div>
               ) : (
@@ -130,11 +130,11 @@ const Login = () => {
             </button>
 
             <div className="text-center">
-              <p className="text-gray-400">
+              <p className="text-gray-400 dark:text-gray-500">
                 Hisobingiz yo'qmi?{' '}
                 <Link 
                   to="/register" 
-                  className="text-epic-yellow hover:text-epic-yellow-light transition-colors duration-200 font-medium"
+                  className="text-yellow-400 hover:text-yellow-300 transition-colors duration-300 font-medium hover:underline"
                 >
                   Ro'yxatdan o'ting
                 </Link>
@@ -144,9 +144,9 @@ const Login = () => {
         </div>
 
         <div className="text-center">
-          <p className="text-sm text-gray-500">
+          <p className="text-sm text-gray-500 dark:text-gray-600">
             Tizimga kirib, siz bizning{' '}
-            <Link to="/rules" className="text-epic-yellow hover:text-epic-yellow-light">
+            <Link to="/rules" className="text-yellow-400 hover:text-yellow-300 transition-colors duration-300 hover:underline">
               qoidalarimizga
             </Link>{' '}
             rozilik bildirgan bo'lasiz.
