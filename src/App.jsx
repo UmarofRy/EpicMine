@@ -15,7 +15,6 @@ import Blog from './components/Blog';
 import Leaderboard from './components/Leaderboard';
 import Contact from './components/Contact';
 import AdminPanel from './components/Admin';
-import './App.css';
 
 function App() {
   return (
