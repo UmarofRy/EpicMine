@@ -104,68 +104,79 @@ const Donate = () => {
   ];
 
   const handlePurchase = (pkg) => {
-    alert(`${pkg.name} paketini sotib olish uchun admin bilan bog'laning!\nNarx: ${pkg.price.toLocaleString()} ${pkg.currency}`);
+    const notification = document.createElement('div');
+    notification.innerHTML = `
+      <div class="text-white">
+        <strong>${pkg.name}</strong> paketini sotib olish uchun admin bilan bog'laning!<br>
+        <span class="text-yellow-300">Narx: ${pkg.price.toLocaleString()} ${pkg.currency}</span>
+      </div>
+    `;
+    notification.className = 'fixed top-4 right-4 bg-blue-500 text-white px-6 py-4 rounded-2xl shadow-lg z-50 animate-fadeIn max-w-sm';
+    document.body.appendChild(notification);
+    setTimeout(() => {
+      document.body.removeChild(notification);
+    }, 5000);
   };
 
   return (
-    <div className="min-h-screen bg-epic-dark py-12">
+    <div className="min-h-screen bg-gray-900 dark:bg-gray-950 py-12">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
-        <div className="text-center mb-12">
-          <h1 className="text-4xl md:text-5xl font-bold text-white mb-4 minecraft-text">
+        <div className="text-center mb-16">
+          <h1 className="text-4xl md:text-5xl font-bold text-white mb-6 text-shadow-minecraft font-orbitron">
             Donat Paketlari
           </h1>
-          <p className="text-xl text-gray-400 mb-8">
+          <p className="text-xl text-gray-400 dark:text-gray-500 mb-8">
             EPICMINE.FUN serverini qo'llab-quvvatlang va maxsus imkoniyatlarga ega bo'ling
           </p>
-          <div className="bg-epic-yellow/10 border border-epic-yellow rounded-xl p-6 inline-block">
-            <p className="text-epic-yellow font-semibold">
+          <div className="bg-yellow-500/10 border border-yellow-500 rounded-2xl p-6 inline-block backdrop-blur-sm">
+            <p className="text-yellow-400 font-semibold">
               🎉 Har qanday donat serverning rivojlanishiga yordam beradi!
             </p>
           </div>
         </div>
 
         {/* Packages */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-16">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-20">
           {packages.map((pkg) => (
             <div 
               key={pkg.id}
-              className={`relative bg-epic-gray rounded-2xl border border-epic-gray-light overflow-hidden card-hover ${
-                pkg.popular ? 'ring-2 ring-epic-yellow' : ''
+              className={`relative bg-gray-800 dark:bg-gray-900 rounded-3xl border border-gray-700 dark:border-gray-600 overflow-hidden card-hover shadow-2xl ${
+                pkg.popular ? 'ring-2 ring-yellow-500 scale-105' : ''
               }`}
             >
               {pkg.popular && (
-                <div className="absolute top-0 left-0 right-0 bg-epic-yellow text-epic-darker text-center py-2 font-bold text-sm">
+                <div className="absolute top-0 left-0 right-0 bg-gradient-to-r from-yellow-500 to-yellow-600 text-gray-900 text-center py-3 font-bold text-sm">
                   MASHHUR TANLOV
                 </div>
               )}
               
               <div className={`h-2 bg-gradient-to-r ${pkg.color}`}></div>
               
-              <div className="p-6">
-                <div className="text-center mb-6">
-                  <h3 className="text-2xl font-bold text-white mb-2">{pkg.name}</h3>
-                  <div className="text-3xl font-bold text-epic-yellow mb-1">
+              <div className="p-8">
+                <div className="text-center mb-8">
+                  <h3 className="text-2xl font-bold text-white mb-3 font-orbitron">{pkg.name}</h3>
+                  <div className="text-4xl font-bold text-yellow-400 mb-2">
                     {pkg.price.toLocaleString()}
                   </div>
-                  <div className="text-gray-400">{pkg.currency}</div>
+                  <div className="text-gray-400 dark:text-gray-500">{pkg.currency}</div>
                 </div>
 
-                <ul className="space-y-3 mb-8">
+                <ul className="space-y-3 mb-10">
                   {pkg.features.map((feature, index) => (
                     <li key={index} className="flex items-start text-sm">
-                      <span className="text-green-400 mr-2 mt-0.5">✓</span>
-                      <span className="text-gray-300">{feature}</span>
+                      <span className="text-green-400 mr-3 mt-1 flex-shrink-0">✓</span>
+                      <span className="text-gray-300 dark:text-gray-400">{feature}</span>
                     </li>
                   ))}
                 </ul>
 
                 <button
                   onClick={() => handlePurchase(pkg)}
-                  className={`w-full py-3 rounded-lg font-semibold transition-all duration-200 ${
+                  className={`w-full py-3 rounded-2xl font-semibold transition-all duration-300 shadow-lg ${
                     pkg.popular
-                      ? 'bg-epic-yellow text-epic-darker hover:bg-epic-yellow-light'
-                      : 'bg-epic-gray-light text-white hover:bg-epic-yellow hover:text-epic-darker'
+                      ? 'bg-gradient-to-r from-yellow-500 to-yellow-600 text-gray-900 hover:from-yellow-400 hover:to-yellow-500 shadow-yellow-500/25'
+                      : 'bg-gray-700 dark:bg-gray-800 text-white hover:bg-yellow-500 hover:text-gray-900 border border-gray-600 dark:border-gray-700 hover:border-yellow-500'
                   }`}
                 >
                   Sotib olish
@@ -176,9 +187,9 @@ const Donate = () => {
         </div>
 
         {/* Payment Methods */}
-        <div className="bg-epic-gray rounded-2xl p-8 border border-epic-gray-light mb-12">
-          <h2 className="text-3xl font-bold text-white mb-6 text-center">
-            <span className="mr-3">💳</span>
+        <div className="bg-gray-800 dark:bg-gray-900 rounded-3xl p-8 border border-gray-700 dark:border-gray-600 mb-16 shadow-2xl">
+          <h2 className="text-3xl font-bold text-white mb-8 text-center font-orbitron">
+            <span className="mr-4">💳</span>
             To'lov usullari
           </h2>
           
@@ -186,17 +197,17 @@ const Donate = () => {
             {paymentMethods.map((method, index) => (
               <div 
                 key={index}
-                className={`bg-epic-darker rounded-xl p-6 text-center border border-epic-gray-light ${
-                  method.available ? 'opacity-100' : 'opacity-50'
+                className={`bg-gray-700 dark:bg-gray-800 rounded-2xl p-6 text-center border border-gray-600 dark:border-gray-700 transition-all duration-300 ${
+                  method.available ? 'opacity-100 hover:border-gray-500' : 'opacity-50'
                 }`}
               >
-                <div className="text-4xl mb-3">{method.icon}</div>
-                <h3 className="text-lg font-bold text-white mb-2">{method.name}</h3>
-                <p className="text-sm text-gray-400 mb-3">{method.description}</p>
-                <span className={`text-xs px-3 py-1 rounded-full ${
+                <div className="text-5xl mb-4">{method.icon}</div>
+                <h3 className="text-lg font-bold text-white mb-3">{method.name}</h3>
+                <p className="text-sm text-gray-400 dark:text-gray-500 mb-4">{method.description}</p>
+                <span className={`text-xs px-3 py-1 rounded-full font-medium ${
                   method.available 
-                    ? 'bg-green-500/20 text-green-400' 
-                    : 'bg-red-500/20 text-red-400'
+                    ? 'bg-green-500/20 text-green-400 border border-green-500/30' 
+                    : 'bg-red-500/20 text-red-400 border border-red-500/30'
                 }`}>
                   {method.available ? 'Mavjud' : 'Tez orada'}
                 </span>
@@ -206,33 +217,33 @@ const Donate = () => {
         </div>
 
         {/* Why Donate */}
-        <div className="bg-epic-gray rounded-2xl p-8 border border-epic-gray-light mb-12">
-          <h2 className="text-3xl font-bold text-white mb-6 text-center">
-            <span className="mr-3">❤️</span>
+        <div className="bg-gray-800 dark:bg-gray-900 rounded-3xl p-8 border border-gray-700 dark:border-gray-600 mb-16 shadow-2xl">
+          <h2 className="text-3xl font-bold text-white mb-8 text-center font-orbitron">
+            <span className="mr-4">❤️</span>
             Nima uchun donat qilish kerak?
           </h2>
           
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             <div className="text-center">
-              <div className="text-4xl mb-4">🖥️</div>
-              <h3 className="text-xl font-bold text-white mb-3">Server xarajatlari</h3>
-              <p className="text-gray-400">
+              <div className="text-5xl mb-6">🖥️</div>
+              <h3 className="text-xl font-bold text-white mb-4">Server xarajatlari</h3>
+              <p className="text-gray-400 dark:text-gray-500">
                 Yuqori sifatli server va hosting xizmatlari uchun oylik to'lovlar
               </p>
             </div>
             
             <div className="text-center">
-              <div className="text-4xl mb-4">🔧</div>
-              <h3 className="text-xl font-bold text-white mb-3">Yangi xususiyatlar</h3>
-              <p className="text-gray-400">
+              <div className="text-5xl mb-6">🔧</div>
+              <h3 className="text-xl font-bold text-white mb-4">Yangi xususiyatlar</h3>
+              <p className="text-gray-400 dark:text-gray-500">
                 Yangi plugin'lar, o'yin modlari va texnik yaxshilanishlar
               </p>
             </div>
             
             <div className="text-center">
-              <div className="text-4xl mb-4">👨‍💼</div>
-              <h3 className="text-xl font-bold text-white mb-3">Jamoa ishi</h3>
-              <p className="text-gray-400">
+              <div className="text-5xl mb-6">👨‍💼</div>
+              <h3 className="text-xl font-bold text-white mb-4">Jamoa ishi</h3>
+              <p className="text-gray-400 dark:text-gray-500">
                 Admin va moderatorlarning mehnat haqi, 24/7 qo'llab-quvvatlash
               </p>
             </div>
@@ -240,46 +251,46 @@ const Donate = () => {
         </div>
 
         {/* FAQ */}
-        <div className="bg-epic-gray rounded-2xl p-8 border border-epic-gray-light mb-12">
-          <h2 className="text-3xl font-bold text-white mb-8 text-center">
-            <span className="mr-3">❓</span>
+        <div className="bg-gray-800 dark:bg-gray-900 rounded-3xl p-8 border border-gray-700 dark:border-gray-600 mb-16 shadow-2xl">
+          <h2 className="text-3xl font-bold text-white mb-12 text-center font-orbitron">
+            <span className="mr-4">❓</span>
             Tez-tez so'raladigan savollar
           </h2>
           
           <div className="space-y-6">
-            <div className="bg-epic-darker rounded-lg p-6">
-              <h3 className="text-lg font-bold text-epic-yellow mb-2">
+            <div className="bg-gray-700 dark:bg-gray-800 rounded-2xl p-6 border border-gray-600 dark:border-gray-700">
+              <h3 className="text-lg font-bold text-yellow-400 mb-3">
                 Donat qilgandan keyin qancha vaqtda imkoniyatlar beriladi?
               </h3>
-              <p className="text-gray-300">
+              <p className="text-gray-300 dark:text-gray-400">
                 To'lov tasdiqlangandan so'ng 5-10 daqiqa ichida avtomatik ravishda beriladi. 
                 Agar kechiksa, admin bilan bog'laning.
               </p>
             </div>
             
-            <div className="bg-epic-darker rounded-lg p-6">
-              <h3 className="text-lg font-bold text-epic-yellow mb-2">
+            <div className="bg-gray-700 dark:bg-gray-800 rounded-2xl p-6 border border-gray-600 dark:border-gray-700">
+              <h3 className="text-lg font-bold text-yellow-400 mb-3">
                 Donat imkoniyatlari qancha vaqtga beriladi?
               </h3>
-              <p className="text-gray-300">
+              <p className="text-gray-300 dark:text-gray-400">
                 Barcha donat paketlari doimiy (lifetime). Faqat server yopilgan taqdirda yo'qoladi.
               </p>
             </div>
             
-            <div className="bg-epic-darker rounded-lg p-6">
-              <h3 className="text-lg font-bold text-epic-yellow mb-2">
+            <div className="bg-gray-700 dark:bg-gray-800 rounded-2xl p-6 border border-gray-600 dark:border-gray-700">
+              <h3 className="text-lg font-bold text-yellow-400 mb-3">
                 Pul qaytarish mumkinmi?
               </h3>
-              <p className="text-gray-300">
+              <p className="text-gray-300 dark:text-gray-400">
                 To'lov qilingan paketlar qaytarilmaydi. Faqat texnik xatoliklar holatida ko'rib chiqiladi.
               </p>
             </div>
             
-            <div className="bg-epic-darker rounded-lg p-6">
-              <h3 className="text-lg font-bold text-epic-yellow mb-2">
+            <div className="bg-gray-700 dark:bg-gray-800 rounded-2xl p-6 border border-gray-600 dark:border-gray-700">
+              <h3 className="text-lg font-bold text-yellow-400 mb-3">
                 Discount kodlar bormi?
               </h3>
-              <p className="text-gray-300">
+              <p className="text-gray-300 dark:text-gray-400">
                 Ha! Telegram kanalimizda va maxsus tadbirlarda discount kodlar e'lon qilinadi.
               </p>
             </div>
@@ -288,9 +299,9 @@ const Donate = () => {
 
         {/* Contact for Purchase */}
         <div className="text-center">
-          <div className="bg-epic-yellow/10 border border-epic-yellow rounded-xl p-8">
-            <h3 className="text-2xl font-bold text-white mb-4">Donat qilishga tayyormisiz?</h3>
-            <p className="text-gray-400 mb-6">
+          <div className="bg-yellow-500/10 border border-yellow-500 rounded-2xl p-8 backdrop-blur-sm">
+            <h3 className="text-2xl font-bold text-white mb-6 font-orbitron">Donat qilishga tayyormisiz?</h3>
+            <p className="text-gray-400 dark:text-gray-500 mb-8">
               Paket tanlang va admin bilan bog'lanib to'lovni amalga oshiring
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
@@ -298,13 +309,13 @@ const Donate = () => {
                 href="https://t.me/EpicMineChannel"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-8 py-3 bg-epic-yellow text-epic-darker rounded-lg font-semibold hover:bg-epic-yellow-light transition-all duration-200"
+                className="px-10 py-4 bg-gradient-to-r from-yellow-500 to-yellow-600 text-gray-900 rounded-2xl font-semibold hover:from-yellow-400 hover:to-yellow-500 transition-all duration-300 btn-glow shadow-xl shadow-yellow-500/25"
               >
                 📱 Admin bilan bog'lanish
               </a>
               <a 
                 href="/contact"
-                className="px-8 py-3 border border-epic-yellow text-epic-yellow rounded-lg font-semibold hover:bg-epic-yellow hover:text-epic-darker transition-all duration-200"
+                className="px-10 py-4 border border-yellow-500 text-yellow-400 rounded-2xl font-semibold hover:bg-yellow-500 hover:text-gray-900 transition-all duration-300 shadow-lg hover:shadow-yellow-500/25"
               >
                 📞 Boshqa aloqa usullari
               </a>
