@@ -4,27 +4,21 @@ export default {
     "./index.html",
     "./src/**/*.{js,ts,jsx,tsx}",
   ],
+  darkMode: 'class', // Enable class-based dark mode
   theme: {
     extend: {
-      colors: {
-        'epic-yellow': '#FFD700',
-        'epic-yellow-light': '#FFED4A',
-        'epic-dark': '#0D1117',
-        'epic-darker': '#010409',
-        'epic-gray': '#21262D',
-        'epic-gray-light': '#30363D',
-      },
       fontFamily: {
-        'minecraft': ['Minecraft', 'monospace'],
+        'orbitron': ['Orbitron', 'monospace'],
       },
       backgroundImage: {
-        'epic-bg': "url('https://beastmine.fun/loxcha1.png')",
+        'minecraft-bg': "url('https://beastmine.fun/loxcha1.png')",
       },
       animation: {
         'float': 'float 6s ease-in-out infinite',
         'glow': 'glow 2s ease-in-out infinite alternate',
         'fadeIn': 'fadeIn 0.5s ease-in-out',
         'slideUp': 'slideUp 0.5s ease-out',
+        'bounce-slow': 'bounce 3s infinite',
       },
       keyframes: {
         float: {
@@ -32,8 +26,8 @@ export default {
           '50%': { transform: 'translateY(-10px)' },
         },
         glow: {
-          from: { boxShadow: '0 0 20px #FFD700' },
-          to: { boxShadow: '0 0 30px #FFD700, 0 0 40px #FFD700' },
+          from: { boxShadow: '0 0 20px rgb(234 179 8)' },
+          to: { boxShadow: '0 0 30px rgb(234 179 8), 0 0 40px rgb(234 179 8)' },
         },
         fadeIn: {
           '0%': { opacity: '0' },
